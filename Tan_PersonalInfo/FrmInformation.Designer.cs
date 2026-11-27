@@ -31,18 +31,18 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmInformation));
             panel1 = new Panel();
             pictureBox1 = new PictureBox();
-            textBox1 = new TextBox();
-            textBox4 = new TextBox();
-            textBox5 = new TextBox();
+            txt_FullName = new TextBox();
+            txt_EmailAddress = new TextBox();
+            txt_ContactNumber = new TextBox();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
             label5 = new Label();
             label6 = new Label();
-            button1 = new Button();
-            comboBox1 = new ComboBox();
-            dateTimePicker1 = new DateTimePicker();
+            btn_CompleteInformation = new Button();
+            cmb_Program = new ComboBox();
+            dtp_DateBirth = new DateTimePicker();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -66,29 +66,29 @@
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
-            // textBox1
+            // txt_FullName
             // 
-            textBox1.Font = new Font("Segoe UI", 16F);
-            textBox1.Location = new Point(596, 152);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(370, 36);
-            textBox1.TabIndex = 1;
+            txt_FullName.Font = new Font("Segoe UI", 16F);
+            txt_FullName.Location = new Point(596, 152);
+            txt_FullName.Name = "txt_FullName";
+            txt_FullName.Size = new Size(370, 36);
+            txt_FullName.TabIndex = 1;
             // 
-            // textBox4
+            // txt_EmailAddress
             // 
-            textBox4.Font = new Font("Segoe UI", 16F);
-            textBox4.Location = new Point(596, 370);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(370, 36);
-            textBox4.TabIndex = 4;
+            txt_EmailAddress.Font = new Font("Segoe UI", 16F);
+            txt_EmailAddress.Location = new Point(596, 370);
+            txt_EmailAddress.Name = "txt_EmailAddress";
+            txt_EmailAddress.Size = new Size(370, 36);
+            txt_EmailAddress.TabIndex = 4;
             // 
-            // textBox5
+            // txt_ContactNumber
             // 
-            textBox5.Font = new Font("Segoe UI", 16F);
-            textBox5.Location = new Point(596, 440);
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(370, 36);
-            textBox5.TabIndex = 5;
+            txt_ContactNumber.Font = new Font("Segoe UI", 16F);
+            txt_ContactNumber.Location = new Point(596, 440);
+            txt_ContactNumber.Name = "txt_ContactNumber";
+            txt_ContactNumber.Size = new Size(370, 36);
+            txt_ContactNumber.TabIndex = 5;
             // 
             // label1
             // 
@@ -150,54 +150,55 @@
             label6.TabIndex = 11;
             label6.Text = "My Information";
             // 
-            // button1
+            // btn_CompleteInformation
             // 
-            button1.BackColor = Color.FromArgb(15, 53, 106);
-            button1.FlatStyle = FlatStyle.Popup;
-            button1.Font = new Font("Segoe UI", 10F);
-            button1.ForeColor = SystemColors.Control;
-            button1.Location = new Point(596, 499);
-            button1.Name = "button1";
-            button1.Size = new Size(370, 41);
-            button1.TabIndex = 12;
-            button1.Text = "Complete Information";
-            button1.UseVisualStyleBackColor = false;
+            btn_CompleteInformation.BackColor = Color.FromArgb(15, 53, 106);
+            btn_CompleteInformation.FlatStyle = FlatStyle.Popup;
+            btn_CompleteInformation.Font = new Font("Segoe UI", 10F);
+            btn_CompleteInformation.ForeColor = SystemColors.Control;
+            btn_CompleteInformation.Location = new Point(596, 499);
+            btn_CompleteInformation.Name = "btn_CompleteInformation";
+            btn_CompleteInformation.Size = new Size(370, 41);
+            btn_CompleteInformation.TabIndex = 12;
+            btn_CompleteInformation.Text = "Complete Information";
+            btn_CompleteInformation.UseVisualStyleBackColor = false;
+            btn_CompleteInformation.Click += btn_CompleteInformation_Click;
             // 
-            // comboBox1
+            // cmb_Program
             // 
-            comboBox1.Font = new Font("Segoe UI", 16F);
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(596, 228);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(370, 38);
-            comboBox1.TabIndex = 13;
+            cmb_Program.Font = new Font("Segoe UI", 16F);
+            cmb_Program.FormattingEnabled = true;
+            cmb_Program.Location = new Point(596, 228);
+            cmb_Program.Name = "cmb_Program";
+            cmb_Program.Size = new Size(370, 38);
+            cmb_Program.TabIndex = 13;
             // 
-            // dateTimePicker1
+            // dtp_DateBirth
             // 
-            dateTimePicker1.Font = new Font("Segoe UI Semilight", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker1.Format = DateTimePickerFormat.Short;
-            dateTimePicker1.Location = new Point(596, 298);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(370, 35);
-            dateTimePicker1.TabIndex = 14;
+            dtp_DateBirth.Font = new Font("Segoe UI Semilight", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dtp_DateBirth.Format = DateTimePickerFormat.Short;
+            dtp_DateBirth.Location = new Point(596, 298);
+            dtp_DateBirth.Name = "dtp_DateBirth";
+            dtp_DateBirth.Size = new Size(370, 35);
+            dtp_DateBirth.TabIndex = 14;
             // 
             // FrmInformation
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1047, 625);
-            Controls.Add(dateTimePicker1);
-            Controls.Add(comboBox1);
-            Controls.Add(button1);
+            Controls.Add(dtp_DateBirth);
+            Controls.Add(cmb_Program);
+            Controls.Add(btn_CompleteInformation);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
-            Controls.Add(textBox5);
-            Controls.Add(textBox4);
-            Controls.Add(textBox1);
+            Controls.Add(txt_ContactNumber);
+            Controls.Add(txt_EmailAddress);
+            Controls.Add(txt_FullName);
             Controls.Add(panel1);
             Name = "FrmInformation";
             Text = "FrmInformation";
@@ -210,9 +211,9 @@
         #endregion
 
         private Panel panel1;
-        private TextBox textBox1;
-        private TextBox textBox4;
-        private TextBox textBox5;
+        private TextBox txt_FullName;
+        private TextBox txt_EmailAddress;
+        private TextBox txt_ContactNumber;
         private Label label1;
         private PictureBox pictureBox1;
         private Label label2;
@@ -220,8 +221,8 @@
         private Label label4;
         private Label label5;
         private Label label6;
-        private Button button1;
-        private ComboBox comboBox1;
-        private DateTimePicker dateTimePicker1;
+        private Button btn_CompleteInformation;
+        private ComboBox cmb_Program;
+        private DateTimePicker dtp_DateBirth;
     }
 }

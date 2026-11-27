@@ -14,5 +14,10 @@ namespace Tan_PersonalInfo
         {
             InitializeComponent();
         }
+
+        private void btn_CompleteInformation_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
