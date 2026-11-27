@@ -166,6 +166,7 @@
             // 
             // cmb_Program
             // 
+            cmb_Program.DropDownStyle = ComboBoxStyle.DropDownList;
             cmb_Program.Font = new Font("Segoe UI", 16F);
             cmb_Program.FormattingEnabled = true;
             cmb_Program.Items.AddRange(new object[] { "BS IT", "BS CS", "BS IS", "BS CPE" });
