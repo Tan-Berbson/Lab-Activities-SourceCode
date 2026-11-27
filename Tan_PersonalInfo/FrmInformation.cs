@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -16,13 +17,19 @@ namespace Tan_PersonalInfo
 
         private void btn_CompleteInformation_Click(object sender, EventArgs e)
         {
-            // error provider
+            string fullname = txt_FullName.Text;
+            string course = cmb_Program.Text;
+            string datebirth = dtp_DateBirth.Text;
+            string email = txt_EmailAddress.Text;
+            string contact = txt_ContactNumber.Text;
+
+            // Clear previous errors
             errorProvider.Clear();
-            // invalid input variable
+
             bool hasError = false;
 
-            // 1. Full Name: Required + letters only (allows spaces, periods, hyphens)
-            if (string.IsNullOrWhiteSpace(txt_FullName.Text))
+            // 1. Full Name: Required + letters only
+            if (string.IsNullOrWhiteSpace(fullname))
             {
                 errorProvider.SetError(txt_FullName, "Full Name is required.");
                 hasError = true;
@@ -34,7 +41,7 @@ namespace Tan_PersonalInfo
             }
 
             // 2. Program: Required
-            if (string.IsNullOrWhiteSpace(cmb_Program.Text))
+            if (string.IsNullOrWhiteSpace(course))
             {
                 errorProvider.SetError(cmb_Program, "Please select a Program.");
                 hasError = true;
@@ -48,39 +55,69 @@ namespace Tan_PersonalInfo
             }
 
             // 4. Email Address: Required + basic format check
-            if (string.IsNullOrWhiteSpace(txt_EmailAddress.Text))
+            if (string.IsNullOrWhiteSpace(email))
             {
                 errorProvider.SetError(txt_EmailAddress, "Email Address is required.");
                 hasError = true;
             }
-            else if (!txt_EmailAddress.Text.Contains("@") || !txt_EmailAddress.Text.Contains("."))
+            else if (!email.Contains("@") || !email.Contains("."))
             {
                 errorProvider.SetError(txt_EmailAddress, "Please enter a valid Email Address.");
                 hasError = true;
             }
 
             // 5. Contact Number: Required + 11 digits only
-            if (string.IsNullOrWhiteSpace(txt_ContactNumber.Text))
+            if (string.IsNullOrWhiteSpace(contact))
             {
                 errorProvider.SetError(txt_ContactNumber, "Contact Number is required.");
                 hasError = true;
             }
-            else if (!txt_ContactNumber.Text.All(char.IsDigit) || txt_ContactNumber.Text.Length != 11)
+            else if (!contact.All(char.IsDigit) || contact.Length != 11)
             {
                 errorProvider.SetError(txt_ContactNumber, "Contact Number must be 11 digits (e.g., 09171234567).");
                 hasError = true;
             }
 
-            //show if theres an error
+            // Show if there's an error
             if (hasError)
             {
-                MessageBox.Show("Please fix the highlighted fields before continuing.", "Incomplete or Invalid Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Please fix the highlighted fields before continuing.", "Incomplete or Invalid Information", MessageBoxButtons.OK, MessageBoxIcon.Warning
+                );
             }
-            //show if the input success
+            // Show if input is successful
             else
             {
-                MessageBox.Show("Personal information has been successfully saved.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(
+                    "PERSONAL INFORMATION\n" +
+                    "================================\n\n" +
+                    "Full Name       : " + fullname + "\n" +
+                    "Program         : " + course + "\n" +
+                    "Date of Birth   : " + datebirth + "\n" +
+                    "Email Address   : " + email + "\n" +
+                    "Contact Number  : " + contact + "\n\n" +
+                    "================================\n" +
+                    "Information has been successfully saved.",
+                    "Personal Information - Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+
+                // Reset all inputs after successful submission
+                ResetFields();
             }
+        }
+
+        // Reset all input fields to default
+        private void ResetFields()
+        {
+            txt_FullName.Clear();
+            cmb_Program.SelectedIndex = -1;
+            dtp_DateBirth.Value = DateTime.Today;
+            txt_EmailAddress.Clear();
+            txt_ContactNumber.Clear();
+            errorProvider.Clear();
+            txt_FullName.Focus();
         }
     }
 }

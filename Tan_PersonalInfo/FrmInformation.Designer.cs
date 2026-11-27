@@ -106,9 +106,9 @@
             label2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.Location = new Point(596, 203);
             label2.Name = "label2";
-            label2.Size = new Size(71, 21);
+            label2.Size = new Size(59, 21);
             label2.TabIndex = 7;
-            label2.Text = "Program";
+            label2.Text = "Course";
             // 
             // label3
             // 
