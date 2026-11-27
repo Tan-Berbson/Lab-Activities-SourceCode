@@ -168,6 +168,7 @@
             // 
             cmb_Program.Font = new Font("Segoe UI", 16F);
             cmb_Program.FormattingEnabled = true;
+            cmb_Program.Items.AddRange(new object[] { "BS IT", "BS CS", "BS IS", "BS CPE" });
             cmb_Program.Location = new Point(596, 228);
             cmb_Program.Name = "cmb_Program";
             cmb_Program.Size = new Size(370, 38);
