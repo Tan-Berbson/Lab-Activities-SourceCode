@@ -7,11 +7,13 @@ namespace Tan_PersonalInfo
 {
     public partial class FrmInformation : Form
     {
+        // error provider
         private ErrorProvider errorProvider = new ErrorProvider();
 
         public FrmInformation()
         {
             InitializeComponent();
+            // error provider initialize
             errorProvider.ContainerControl = this;
         }
 
@@ -81,9 +83,9 @@ namespace Tan_PersonalInfo
             // Show if there's an error
             if (hasError)
             {
-                MessageBox.Show(
-                    "Please fix the highlighted fields before continuing.", "Incomplete or Invalid Information", MessageBoxButtons.OK, MessageBoxIcon.Warning
-                );
+                MessageBox.Show("Please fix the highlighted fields before continuing.", "Incomplete or Invalid Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+
             }
             // Show if input is successful
             else
