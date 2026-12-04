@@ -17,6 +17,7 @@ namespace Tan_PersonalInfo
             errorProvider.ContainerControl = this;
         }
 
+        // code for button
         private void btn_CompleteInformation_Click(object sender, EventArgs e)
         {
             string fullname = txt_FullName.Text;
@@ -84,8 +85,6 @@ namespace Tan_PersonalInfo
             if (hasError)
             {
                 MessageBox.Show("Please fix the highlighted fields before continuing.", "Incomplete or Invalid Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-
             }
             // Show if input is successful
             else
@@ -93,16 +92,15 @@ namespace Tan_PersonalInfo
                 MessageBox.Show(
                     "PERSONAL INFORMATION\n" +
                     "================================\n\n" +
-                    "Full Name       : " + fullname + "\n" +
-                    "Program         : " + course + "\n" +
-                    "Date of Birth   : " + datebirth + "\n" +
-                    "Email Address   : " + email + "\n" +
-                    "Contact Number  : " + contact + "\n\n" +
+                    "Full Name\t: " + fullname + "\n" +
+                    "Program\t\t: " + course + "\n" +
+                    "Date of Birth\t: " + datebirth + "\n" +
+                    "Email Address\t: " + email + "\n" +
+                    "Contact Number\t: " + contact + "\n\n" +
                     "================================\n" +
                     "Information has been successfully saved.",
                     "Personal Information - Success",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information
+                     MessageBoxButtons.OK, MessageBoxIcon.Information
                 );
 
                 // Reset all inputs after successful submission
